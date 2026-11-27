@@ -1,0 +1,21 @@
+# Function boundary overrides for TestDrive2_DLL.xex (game) codegen.
+
+[functions]
+
+# Thunk (this += 0x40, tail call), reached only by a tail branch from 0x8853B76C.
+"0x8853BB48" = { end = 0x8853BB50 }
+
+# Frameless leaf that zeroes 64-bit fields of an array; tail-called from 0x88C7622C.
+"0x8825AC88" = { end = 0x8825ACD0 }
+
+# Frameless leaves with an early-return block that a later conditional branch jumps back into.
+# Without an explicit end the analyzer stops at the first blr and drops that branch.
+"0x88316450" = { end = 0x88316484 }
+"0x885482C0" = { end = 0x885482FC }
+"0x88726E80" = { end = 0x88726EBC }
+"0x8885D618" = { end = 0x8885D65C }
+
+# Functions placed directly after a noreturn call (e.g. exit -> ExTerminateThread), so the
+# analyzer treats them as dead code. Only reachable through function pointers.
+# 0x886235B8: ThreadGameLoopCPU1 start routine.
+"0x886235B8" = { end = 0x886235C4 }

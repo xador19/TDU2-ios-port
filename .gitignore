@@ -1,0 +1,26 @@
+# Your game and everything made from it stay on your Mac.
+/game/
+/game_v4/
+/dlc/
+/dlc_installed/
+/saves/
+/dist/
+/tools/shiftglue-sdk/
+/tools/*.log
+/tdu2-v4/generated/
+/tdu2-v4/ios/deps/
+/tdu2-v4/ios/local-res/
+/tdu2-v4/out-configure.log
+/runs/*/
+**/out/
+*.ipa
+*.xex
+*.big
+*.log
+*.profdata
+__pycache__/
+.DS_Store
+/tools/deps-archive/
+/tools/deps-unpack/
+/tools/sdk-out-kept/
+/tdu2-deps-*.tar.gz

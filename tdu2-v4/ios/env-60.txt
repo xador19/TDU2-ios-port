@@ -1,0 +1,23 @@
+# Settings to try for 60 fps on an iPhone (copy to the app's Documents/env.txt; delete a line to
+# go back to that setting's default). docs/IOS_HANDOFF.md has what each one measured.
+# Metal performance HUD (fps, GPU time)
+MTL_HUD_ENABLED=1
+REX_PINYON_SHIFT_FH1_RENDER_FPS_LIMIT=60
+# Plain bilinear upscale instead of FSR 1 (~2 ms of GPU a frame)
+REX_PRESENT_EFFECT=bilinear
+# No 2x MSAA
+REX_FH1_MSAA_SINGLE_SAMPLE=true
+# Reflections nearly off (one cube face every 20 frames), and the cube sampled from mip 4 down:
+# car reflections and the cockpit's mirrors are a soft blur instead of a picture updated in pieces
+REX_NATIVE_V2_REFLECTION_FACES=0
+REX_VULKAN_RENDERED_CUBE_MIN_MIP=4
+# Experimental: resolves write only their textures, not the Xbox memory copy (~2 ms of GPU)
+REX_FH1_RESOLVE_SKIP_MEMORY=2
+# Textures sample the render target's image instead of a copy of it (the app's default; =false
+# to compare)
+REX_FH1_ALIAS_RESOLVES=true
+# Draw distance and object distance at 0.6 (about 25 % fewer draws than 1.0; 0.8: about 13 %)
+REX_TDU2_QUALITY_DISTANCE=0.6
+REX_TDU2_QUALITY_OBJECT_DISTANCE=0.6
+# Shadows and roadside grass stay on. F1 > GRAPHICS can switch either off live (SHADOWS, GRASS),
+# or REX_TDU2_QUALITY_NO_SHADOWS=true / REX_TDU2_QUALITY_NO_GRASS=true here.

@@ -1,0 +1,5 @@
+# Only the picture-checking and address-mapping tools (runs/*_check.py, scripts/map_v4.py) need
+# these. Building and playing need no Python packages. The versions are the ones the tools
+# were used with.
+pillow==10.1.0
+numpy==2.5.5

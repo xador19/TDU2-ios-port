@@ -1,0 +1,6 @@
+# Function boundary overrides for Default.xex (launcher) codegen.
+
+[functions]
+
+# CRT memcpy: frameless leaf (no .pdata entry); the unaligned-source loop tail-branches back into it.
+"0x82022BA8" = { end = 0x82022C50 }

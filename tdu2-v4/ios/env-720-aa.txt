@@ -1,0 +1,25 @@
+# 720p with the game's 2x anti-aliasing.
+# Settings to try for 60 fps on an iPhone (copy to the app's Documents/env.txt; delete a line to
+# go back to that setting's default). docs/IOS_HANDOFF.md has what each one measured.
+# Metal performance HUD (fps, GPU time)
+MTL_HUD_ENABLED=1
+REX_PINYON_SHIFT_FH1_RENDER_FPS_LIMIT=60
+# Plain bilinear upscale (FSR 1 is sharper and costs ~2 ms of GPU a frame: REX_PRESENT_EFFECT=fsr)
+REX_PRESENT_EFFECT=bilinear
+# The game's 2x MSAA is on (no REX_FH1_MSAA_SINGLE_SAMPLE=true line): smoother edges; the main
+# scene's copies are then real resolves again (the samples are averaged), the rest stay copy-free
+# Reflections nearly off (one cube face every 20 frames), and the cube sampled from mip 4 down:
+# car reflections and the cockpit's mirrors are a soft blur instead of a picture updated in pieces
+REX_NATIVE_V2_REFLECTION_FACES=0
+REX_VULKAN_RENDERED_CUBE_MIN_MIP=4
+# Experimental: resolves write only their textures, not the Xbox memory copy (~2 ms of GPU)
+REX_FH1_RESOLVE_SKIP_MEMORY=2
+# Textures sample the render target's image instead of a copy of it (the app's default; =false
+# to compare)
+REX_FH1_ALIAS_RESOLVES=true
+# Draw distance and object distance at 0.8 (about 13 % fewer draws than the game's 1.0; at 1.0
+# with FSR this ran 41-60 fps on an iPhone Duo once iOS had slowed it)
+REX_TDU2_QUALITY_DISTANCE=0.8
+REX_TDU2_QUALITY_OBJECT_DISTANCE=0.8
+# Shadows and roadside grass stay on. F1 > GRAPHICS can switch either off live (SHADOWS, GRASS),
+# or REX_TDU2_QUALITY_NO_SHADOWS=true / REX_TDU2_QUALITY_NO_GRASS=true here.

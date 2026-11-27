@@ -1,0 +1,14 @@
+# The open-source parts this port is built from, pinned. Read by make_ipa.sh and
+# scripts/make_deps_archive.sh (plain NAME=value lines, nothing else).
+#
+# ShiftGlue (the recompiler and runtime), at one commit. SDK_TREE_SHA is the checksum of every
+# file of that commit and its submodules, as scripts/tree_hash.py prints it; it is checked
+# whether the files come from the internet or from a deps archive.
+SDK_URL=https://github.com/arcanite24/shiftglue-sdk.git
+SDK_COMMIT=9677d2872622019d40ddd5ed5d17033e860c5e7b
+SDK_TREE_SHA=7df04d7022a241d1d4d35066d7e84ac1b455f18565358e008a62ec2d30fcd601
+# MoltenVK (Vulkan on Metal), Khronos' release build for iOS, SHA-256 of the download.
+MOLTENVK_URL=https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.1/MoltenVK-ios.tar
+MOLTENVK_SHA=54336b90212c390ed5935c96460aed3bf651ad7d3c0f0e956586ce18e9c0b701
+# The name of the deps archive make_ipa.sh looks for next to itself.
+DEPS_ARCHIVE=tdu2-deps-1.tar.gz
